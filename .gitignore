@@ -9,7 +9,7 @@
 *.dSYM/
 
 # Personal IDE state
-/.idea/
+**/.idea/
 **/xcuserdata/
 *.xcuserstate
 /DerivedData/
@@ -24,3 +24,7 @@
 **/input.txt
 **/input-*.txt
 /inputs/
+
+# Standalone compiler outputs
+a.out
+*.out

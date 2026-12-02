@@ -1,16 +1,19 @@
-# Advent of Code 2024 · C++20
+# Advent of Code 2024 Solutions · C++23
 
-![C++20](https://img.shields.io/badge/C%2B%2B-20-00599C?logo=cplusplus&logoColor=white)
+[![C++ build](https://github.com/VedPanse/advent-of-code-2024/actions/workflows/build.yml/badge.svg)](https://github.com/VedPanse/advent-of-code-2024/actions/workflows/build.yml)
+![C++23](https://img.shields.io/badge/C%2B%2B-23-00599C?logo=cplusplus&logoColor=white)
 ![Days scaffolded](https://img.shields.io/badge/days_scaffolded-25-blue)
 ![Part files](https://img.shields.io/badge/part_files-50-blue)
+[![Advent of Code 2024](https://img.shields.io/badge/Advent_of_Code-2024-0f0f23)](https://adventofcode.com/2024)
+[![GitHub stars](https://img.shields.io/github/stars/VedPanse/advent-of-code-2024?style=flat)](https://github.com/VedPanse/advent-of-code-2024/stargazers)
 
-Ved Panse’s Advent of Code 2024 workspace, with two independent C++ programs for each day, a portable contest header, CMake, Make, CLion support, and generated Xcode schemes.
+**Advent of Code 2024 solutions in C++23 by Ved Panse**, organized by day and puzzle part. Includes a portable contest header, CMake and Make builds, CLion support, and a native Xcode project with 50 independent schemes.
 
-All 50 files are starter templates, not completed solutions.
+**Work in progress:** the repository contains solution work and starter templates for days 1–25, with two source files per day. File counts describe the project structure, not verified answers or earned stars.
 
 ## Build and run
 
-Requires CMake 4.3+, a C++20 compiler, and Make for the debug/release presets.
+Requires CMake 4.3+, a C++23 compiler, and Make for the debug/release presets.
 
 ```sh
 cmake --preset debug
@@ -27,7 +30,7 @@ For optimized builds, use `cmake --preset release` and `cmake --build --preset r
 
 **CLion:** open this folder and select a CMake day/part target.
 
-**Xcode:** run `make xcode`, then open `build/xcode/Advent_Of_Code_2024.xcodeproj`. Select a scheme such as `day_1_part_2`. Each part has its own executable, avoiding duplicate `main()` symbols. Regenerate with `make xcode` after changing CMake targets.
+**Xcode:** open `Advent Of Code 2024.xcodeproj` directly from this folder. Choose a scheme such as `day_1_part_1` or `day_25_part_2` in the top toolbar, then press **⌘R** to build and run. All 50 parts have independent targets and shared schemes, avoiding duplicate `main()` symbols. No CMake generation is needed. The CMake-generated Xcode project remains available separately through `make xcode`.
 
 The compatibility target `Advent_Of_Code_2024` builds Day 1 Part 1.
 
@@ -64,3 +67,11 @@ The compatibility target `Advent_Of_Code_2024` builds Day 1 Part 1.
 ## Automation
 
 `.github/workflows/build.yml` builds every part on Linux and macOS when this repository is pushed to GitHub. Local build output, personal IDE settings, and puzzle inputs are ignored by Git.
+
+## About
+
+Built for practicing algorithms, data structures, grid traversal, parsing, and daily programming puzzles through [Advent of Code 2024](https://adventofcode.com/2024).
+
+Maintained by [Ved Panse](https://github.com/VedPanse). Also see [Advent of Code 2026 in C++](https://github.com/VedPanse/advent-of-code-2026).
+
+Personal puzzle inputs and puzzle statements are not included. Some working solutions currently use local input paths; adjust these to your own input location before running. Automated builds verify compilation, not puzzle-answer correctness.
