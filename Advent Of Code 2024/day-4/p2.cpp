@@ -32,26 +32,33 @@ signed main() {
     }
     
     vector<vector<pii>> lookup = {
-        {{-1, -1}, {0, 0}, {1, 1}},
-        {{-1, 1}, {0, 0}, {1, -1}}
-    };
-    
+        {
+            {-1, -1}, {0, 0}, {1, 1}
+        },
+        {
+            {-1, 1}, {0, 0}, {1, -1}
+        }
+    }; // {top-left, center, bottom-right}, {top-right, center, bottom-left}
     int count = 0;
     
     for (int col = 0; col < grid.size(); col++) {
         for (int row = 0; row < grid[col].size(); row++) {
+            if (grid[row][col] != 'A') continue;
+            
             string x, y = "";
             
             for (int i = 0; i < 2; i++) {
+                string& s = (i == 0) ? x : y;
+                
                 for (auto [r, c]: lookup[i]) {
-                    string s = (i % 2 == 0) ? x : y;
-                    
-                    if (row + r >= 0 && col + c >= 0 && row + r < grid[col].size() && col + c < grid.size())
-                    s += grid[row + r][col + c];
+                    if (row + r >= 0 && col + c >= 0 && row + r < grid.size() && col + c < grid.size()) s += grid[row + r][col + c];
                 }
             }
             
-            cout << x << " | " << y << "\n";
+            sort(x.begin(), x.end());
+            sort(y.begin(), y.end());
+            
+            if (x == "AMS" && y == "AMS") count++;
         }
     }
     
