@@ -1,27 +1,69 @@
-![A snowy Christmas terminal for Advent of Code 2024](assets/christmas-terminal.svg)
+![Snowy Advent of Code 2024 terminal](assets/christmas-terminal.svg)
 
-# Advent of Code 2024 🎄
-
-### The elves have a problem. Apparently, I have a compiler.
+# Advent of Code 2024 · C++23
 
 [![C++ build](https://github.com/VedPanse/advent-of-code-2024/actions/workflows/build.yml/badge.svg)](https://github.com/VedPanse/advent-of-code-2024/actions/workflows/build.yml)
 ![C++23](https://img.shields.io/badge/C%2B%2B-23-00599C?logo=cplusplus&logoColor=white)
-[![Advent of Code 2024](https://img.shields.io/badge/Advent_of_Code-2024-0f0f23)](https://adventofcode.com/2024)
 
-My corner of **Advent of Code 2024**, written in C++23. A place for grid adventures, suspiciously large numbers, and the occasional `cout` that was absolutely essential five minutes ago.
+[Ved Panse](https://github.com/VedPanse)’s December coding notebook: implementations, unfinished attempts, and the data structures behind them. Built primarily in Xcode, with independent command-line builds for every part.
 
-The plan: read the puzzle, write something reasonable, open Part 2, reconsider what “reasonable” means.
+## What’s actually implemented
 
-— [Ved Panse](https://github.com/VedPanse)
+This is a working notebook of C++23 solutions and experiments. The table describes the current source, not a list of accepted answers.
 
-![Festive star divider](assets/festive-divider.svg)
+| Day | Current approach | State |
+| --- | --- | --- |
+| 4 | Part 1 checks four-character words in eight grid directions. Part 2 explores the two diagonals through each cell. | Part 1 implementation; Part 2 unfinished |
+| 5 | Parses ordering rules into `map<int, set<int>>`; splits updates with C++23 ranges. Part 1 checks neighboring pairs; Part 2 sorts with a rule-based comparator. | Implementations need correctness review |
+| 6 | Simulates a guard using position, facing direction, obstacle turns, and visited cells. | Part 1 implementation; Part 2 starter |
+| 7 | Tries reducing each target through subtraction or division against its operands. | Experimental greedy approach; no exhaustive search |
+| 9 | Expands file/free-space runs into blocks, compacts them with two pointers, then computes a position-weighted checksum. | Part 1 implementation; Part 2 starter |
 
-## Pick a door 🚪
+Other days have starter files. No automated answer tests are included yet.
 
-All 25 days have a home, with `p1.cpp` and `p2.cpp` inside each. Some contain solution work; others are still waiting for their moment. Having a file is, unfortunately, not the same as earning a star.
+### A closer look: Day 9’s two pointers
+
+Part 1 represents free space as `-1`. A left pointer finds the next gap; a right pointer finds the last occupied block. Swapping these blocks compacts the disk without repeatedly searching the entire array.
+
+```text
+Before: 0 . . 1 1 . 2
+After:  0 2 1 1 . . .
+Checksum: 0×0 + 1×2 + 2×1 + 3×1 = 7
+```
+
+For B expanded blocks, compaction and checksum calculation take **O(B) time** and the block array uses **O(B) space**. This trades memory for a straightforward representation.
+
+### Current rough edges
+
+- Day 4’s row/column indexing needs review for rectangular grids. Part 2 currently builds temporary strings and never increments its answer.
+- Day 5’s adjacent-pair check is not a general validation of every ordering rule. Its sorting comparator also needs to satisfy the ordering requirements of `sort`.
+- Day 7’s greedy reduction can miss valid operator combinations.
+- Day 6’s movement and termination behavior still need sample-based verification.
+
+## Run a part
+
+**Xcode:** open `Advent Of Code 2024.xcodeproj`, select a scheme such as `day_4_part_1`, and press **⌘R**. Each of the 50 parts has its own target, so only one `main()` is linked into each executable.
+
+**Terminal:** requires CMake 4.3+, Make, and a compiler/standard library with the C++23 features used by the selected part.
+
+```sh
+cmake --preset debug
+cmake --build --preset debug --target day_4_part_1
+./build/debug/day_4_part_1
+```
+
+Or use `make run DAY=4 PART=1`. Run `make` to compile all parts. For optimized builds, use `cmake --preset release` followed by `cmake --build --preset release`.
+
+### Input setup matters
+
+Several implementations call `freopen()` with an absolute path to a local `input.txt`. Update that path to your input location before running. Shell redirection only works when the program reads standard input without replacing it through `freopen()`.
+
+Starter templates do not include parsing or puzzle logic. Personal IDE settings and build outputs are ignored; some input files have been explicitly committed. Puzzle statements are not bundled.
+
+## Browse the code
 
 <details>
-<summary><strong>Open the calendar · all 25 days</strong></summary>
+<summary>All 25 days · source links, not completion claims</summary>
 
 | Day | Part 1 | Part 2 |
 | --- | --- | --- |
@@ -53,66 +95,18 @@ All 25 days have a home, with `p1.cpp` and `p2.cpp` inside each. Some contain so
 
 </details>
 
-## Bring your own compiler
+## Project layout and build checks
 
-### Xcode: the big ▶ button approach
+- `Advent Of Code 2024/day-N/p1.cpp` and `p2.cpp`: independent programs.
+- `bits/stdc++.h`: local umbrella header for standard-library includes.
+- `template.txt`: contest-style starter with aliases and loop macros.
+- `CMakePresets.json`: debug, release, and generated-Xcode configurations.
+- `.github/workflows/build.yml`: compiles all parts on Linux and macOS.
 
-1. Open **`Advent Of Code 2024.xcodeproj`**.
-2. Pick a scheme in the toolbar, like **`day_7_part_1`**.
-3. Press **⌘R**. Investigate the number that appears.
+The build badge reports compilation status, not answer correctness. Local inputs, working assumptions, and incomplete algorithms still matter even when compilation passes.
 
-Every part has its own target and shared scheme. Fifty programs, fifty separate `main()` functions, no fight over who gets to start.
+CLion can open the root folder as a CMake project. `make xcode` generates an additional project under `build/xcode`; the native root project opens directly. The compatibility CMake target `Advent_Of_Code_2024` builds Day 1 Part 1.
 
-### Terminal: three lines to lift off
+![Christmas star divider](assets/festive-divider.svg)
 
-You’ll need **CMake 4.3+**, **Make**, and a **C++23 compiler**.
-
-```sh
-cmake --preset debug
-cmake --build --preset debug --target day_7_part_1
-./build/debug/day_7_part_1
-```
-
-Or take the shortcut:
-
-```sh
-make run DAY=7 PART=1
-```
-
-Some solutions read from an absolute path through `freopen()`. Update that path to your own input before running. For programs that read standard input directly, shell redirection works too:
-
-```sh
-./build/debug/day_7_part_1 < /path/to/input.txt
-```
-
-<details>
-<summary>More build buttons, fewer mysteries</summary>
-
-- **Build everything:** `make`, or `cmake --build --preset debug` after configuring.
-- **Release mode:** `cmake --preset release`, then `cmake --build --preset release`.
-- **CLion:** open this folder and choose the day/part CMake target.
-- **Generate another Xcode project:** `make xcode` puts the CMake version in `build/xcode`. The root Xcode project already works on its own.
-- **Original CMake target:** `Advent_Of_Code_2024` is another way to build Day 1 Part 1.
-
-</details>
-
-## What’s in the stocking?
-
-```text
-Advent Of Code 2024/
-├── day-1/ … day-25/
-│   ├── p1.cpp          # The first problem
-│   └── p2.cpp          # The plot twist
-├── bits/stdc++.h      # The standard-library guest list
-└── template.txt       # Start here, stare at the puzzle next
-```
-
-GitHub Actions builds every part on Linux and macOS. A green badge means the compiler is happy. The elves may still disagree with the answer.
-
-![Festive star divider](assets/festive-divider.svg)
-
-## The next December
-
-There’s also an [Advent of Code 2026 repo](https://github.com/VedPanse/advent-of-code-2026) for the next round of “surely a brute-force solution will be fine.”
-
-Original puzzles live at [Advent of Code](https://adventofcode.com/2024). Source links above contain spoilers. You have been festively warned. 🎁
+Also in the workshop: [Advent of Code 2026](https://github.com/VedPanse/advent-of-code-2026).
