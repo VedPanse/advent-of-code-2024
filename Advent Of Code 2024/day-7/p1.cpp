@@ -23,5 +23,35 @@ typedef vector<int> vi;
 
 signed main() {
     cin.tie(0)->sync_with_stdio(0);
-    cin.exceptions(cin.failbit);
+    freopen("/Users/vedpanse/advent-of-code-2024/Advent Of Code 2024/day-7/input.txt", "r", stdin);
+    
+    string s;
+    int count = 0;
+    
+    while (getline(cin, s)) {
+        size_t colon = s.find(":");
+        int result = stoll(s.substr(0, colon));
+        int a = result;
+        
+        istringstream iss(s.substr(colon + 1));
+        vi nums;
+        int num;
+        while (iss >> num) {
+            nums.pb(num);
+        }
+        
+        for (int num: nums) {
+            if (result % num != 0) {
+                result -= num;
+            } else {
+                result /= num;
+            }
+        }
+        
+        if (result == 1) {
+            count += a;
+        }
+    }
+    
+    cout << count << '\n';
 }
